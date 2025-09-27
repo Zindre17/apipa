@@ -7,10 +7,14 @@ internal class AddCommand : Command
     private const string description = "Used for adding/setting various configs for an api alias";
 
     private AddEndpointCommand addEndpointCommand;
+    private AddAuthCommand addAuthCommand;
 
     public AddCommand(StateHandler stateHandler) : base(name, description)
     {
         this.addEndpointCommand = new(stateHandler);
+        this.addAuthCommand = new(stateHandler);
+
         this.Add(addEndpointCommand);
+        this.Add(addAuthCommand);
     }
 }

@@ -23,4 +23,11 @@ internal class StateHandler(IStateProvider stateProvider)
     }
 
     public ApiContext GetAliasConfig(string alias) => stateProvider.LoadState(alias);
+
+    public void SetAuthContext(string alias, AuthContext authContext)
+    {
+        var apiContext = GetAliasConfig(alias);
+        apiContext.AuthConfig = authContext;
+        stateProvider.SaveState(apiContext);
+    }
 }
