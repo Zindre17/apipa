@@ -13,7 +13,7 @@ internal sealed class ApiPaths()
         return paths;
     }
 
-    public ApiPathNode RootNode { get; } = new(){ Value = "/" };
+    public ApiPathNode RootNode { get; } = new() { Value = "/" };
 
     public void AddEndpoint(string endpoint)
     {
@@ -39,7 +39,7 @@ internal sealed class ApiPaths()
             }
             else
             {
-                return [.. currentNode.GetSubPaths().Where(subPath => subPath.Value.StartsWith(segment)).Select(subPath => subPath.Value + (subPath.IsTerminal()? ' ' : '/'))];
+                return [.. currentNode.GetSubPaths().Where(subPath => subPath.Value.StartsWith(segment)).Select(subPath => subPath.Value + (subPath.IsTerminal() ? ' ' : '/'))];
             }
         }
         return [.. currentNode.GetSubPaths().Select(subPath => $"/{subPath.Value}/")];

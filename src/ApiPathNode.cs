@@ -28,7 +28,7 @@ internal sealed class ApiPathNode
         {
             return existingNode;
         }
-        var newNode = new ApiPathNode(){ Value = subPath };
+        var newNode = new ApiPathNode() { Value = subPath };
         SubPaths.Add(newNode.Value, newNode);
         return newNode;
     }

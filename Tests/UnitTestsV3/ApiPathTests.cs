@@ -33,16 +33,16 @@ public class ApiPathTests
         apiPath.AddEndpoint("/best/other/value");
 
         var suggestion = apiPath.GetSubPathSuggestion("");
-        Assert.Equal(["/test/","/best/"], suggestion);
+        Assert.Equal(["/test/", "/best/"], suggestion);
 
         suggestion = apiPath.GetSubPathSuggestion("/");
-        Assert.Equal(["test/","best/"], suggestion);
+        Assert.Equal(["test/", "best/"], suggestion);
 
         suggestion = apiPath.GetSubPathSuggestion("wrong");
-        Assert.Equal(["/test/","/best/"], suggestion);
+        Assert.Equal(["/test/", "/best/"], suggestion);
 
         suggestion = apiPath.GetSubPathSuggestion(" ");
-        Assert.Equal(["/test/","/best/"], suggestion);
+        Assert.Equal(["/test/", "/best/"], suggestion);
 
         suggestion = apiPath.GetSubPathSuggestion("/be");
         Assert.Equal(["best/"], suggestion);
@@ -51,7 +51,7 @@ public class ApiPathTests
         Assert.Equal(["/value/", "/other/"], suggestion);
 
         suggestion = apiPath.GetSubPathSuggestion("/best/value");
-        Assert.Equal([],suggestion);
+        Assert.Equal([], suggestion);
     }
 
     [Fact]
