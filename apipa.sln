@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "apipa", "src\apipa.csproj", "{58A8141A-49E3-4836-8B8C-2EE6262D2D13}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{62CF1925-34BD-41F6-B823-3B971B73D2EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Apipa.UnitTestsV3", "Tests\UnitTestsV3\Apipa.UnitTestsV3.csproj", "{B34435E8-9712-4F96-9482-15FCDAFCBBCA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{58A8141A-49E3-4836-8B8C-2EE6262D2D13}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58A8141A-49E3-4836-8B8C-2EE6262D2D13}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58A8141A-49E3-4836-8B8C-2EE6262D2D13}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58A8141A-49E3-4836-8B8C-2EE6262D2D13}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B34435E8-9712-4F96-9482-15FCDAFCBBCA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B34435E8-9712-4F96-9482-15FCDAFCBBCA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B34435E8-9712-4F96-9482-15FCDAFCBBCA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B34435E8-9712-4F96-9482-15FCDAFCBBCA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B34435E8-9712-4F96-9482-15FCDAFCBBCA} = {62CF1925-34BD-41F6-B823-3B971B73D2EB}
+	EndGlobalSection
+EndGlobal
