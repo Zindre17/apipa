@@ -1,7 +1,7 @@
 
 namespace Apipa;
 
-public sealed class ApiPaths()
+internal sealed class ApiPaths()
 {
     public static ApiPaths FromContext(ApiContext context)
     {

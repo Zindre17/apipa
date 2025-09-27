@@ -13,6 +13,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="../Tests/UnitTests/Apipa.UnitTests" />
+    <InternalsVisibleTo Include="Apipa.UnitTestsV3" />
   </ItemGroup>
 </Project>

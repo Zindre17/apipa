@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace Apipa;
 
-public interface IStateProvider
+internal interface IStateProvider
 {
     IEnumerable<string> ListStates();
     ApiContext LoadState(string alias);

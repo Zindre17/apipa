@@ -1,7 +1,7 @@
 
 namespace Apipa;
 
-public sealed class ApiPathNode
+internal sealed class ApiPathNode
 {
     public required string Value { get; set; }
 

@@ -1,7 +1,7 @@
 
 namespace Apipa;
 
-public sealed record ApiContext()
+internal sealed record ApiContext()
 {
     public required string BaseUrl { get; set; }
     public required string Name { get; set; }
