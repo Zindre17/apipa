@@ -33,9 +33,10 @@ using Apipa.Commands;
 RootCommand rootCommand = new();
 var stateProvider = new FileStateProvider();
 var stateHandler = new StateHandler(stateProvider);
+using var client = new HttpClient();
 
 rootCommand.Subcommands.Add(new NewCommand(stateHandler));
-rootCommand.Subcommands.Add(new GetCommand(stateHandler));
+rootCommand.Subcommands.Add(new GetCommand(stateHandler, client));
 rootCommand.Subcommands.Add(new AddCommand(stateHandler));
 
 return rootCommand.Parse(args).Invoke();
