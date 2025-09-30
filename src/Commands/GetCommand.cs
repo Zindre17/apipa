@@ -47,7 +47,7 @@ internal sealed class GetCommand : Command
                         ?? throw new ArgumentNullException(nameof(authContext.LastTicket)));
             }
 
-            client.BaseAddress = new(apiContext.BaseUrl);
+            client.BaseAddress = apiContext.BaseUrl;
             var path = parseResult.GetRequiredValue(pathArgument);
 
             try

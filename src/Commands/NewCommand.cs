@@ -8,18 +8,18 @@ internal sealed class NewCommand : Command
     private const string description = "Create new api context";
 
     private NewApiContextArgument newApiContextArgument;
-    private PathArgument pathArgument = new();
+    private UrlArgument baseUrlArgument = new();
 
     public NewCommand(StateHandler stateHandler) : base(name, description)
     {
         this.newApiContextArgument = new(stateHandler);
         this.Add(newApiContextArgument);
-        this.Add(pathArgument);
+        this.Add(baseUrlArgument);
 
         this.SetAction(parseResult =>
         {
             var newApiContext = parseResult.GetRequiredValue(newApiContextArgument);
-            var baseUrl = parseResult.GetRequiredValue(pathArgument);
+            var baseUrl = parseResult.GetRequiredValue(baseUrlArgument);
             stateHandler.CreateApiContext(newApiContext, baseUrl);
 
             return 0;

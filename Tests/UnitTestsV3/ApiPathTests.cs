@@ -59,7 +59,7 @@ public class ApiPathTests
     {
         var apiPath = new ApiContext()
         {
-            BaseUrl = "test.com",
+            BaseUrl = new("http://test.com"),
             Name = "test",
         };
         apiPath.Endpoints.Add("/sub/value");

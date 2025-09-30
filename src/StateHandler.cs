@@ -5,7 +5,7 @@ internal class StateHandler(IStateProvider stateProvider)
 {
     public IEnumerable<string> ListApiContexts() => stateProvider.ListStates();
 
-    public void CreateApiContext(string apiContextName, string baseUrl)
+    public void CreateApiContext(string apiContextName, Uri baseUrl)
     {
         var newContext = new ApiContext
         {
