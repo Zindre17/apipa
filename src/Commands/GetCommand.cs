@@ -26,7 +26,7 @@ internal sealed class GetCommand : Command
             var apiContextNameArg = argTokens.First().Value;
             if (!stateHandler.ListApiContexts().Any(apiContextName => apiContextName == apiContextNameArg))
             {
-                return ["noApi"];
+                return [];
             }
             var apiContext = stateHandler.GetApiContext(apiContextNameArg);
             var currentPath = argTokens.Count > 1 ? argTokens[1].Value : "";
