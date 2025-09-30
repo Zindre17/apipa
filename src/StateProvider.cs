@@ -32,21 +32,13 @@ internal class FileStateProvider : IStateProvider
 
     public void SaveState(ApiContext context)
     {
+        EnsureApiContextDirectoryExists(context.Name);
         var configFilePath = GetApiContextConfigFilePath(context.Name);
         File.WriteAllText(configFilePath, JsonSerializer.Serialize(context));
     }
 
-    private static void EnsureWorkingDirectoryExists()
-    {
-        var workingDirectory = GetWorkingDirectory();
-        if (Directory.Exists(workingDirectory) is false)
-        {
-            Directory.CreateDirectory(workingDirectory);
-        }
-    }
-
-    private static void CreateApiContextFolder(string apiContextName)
-        => Directory.CreateDirectory(GetApiContextPath(apiContextName));
+    private static void EnsureApiContextDirectoryExists(string contextName)
+        => Directory.CreateDirectory(GetApiContextPath(contextName));
 
     private static string GetHomeDirectory() => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 
