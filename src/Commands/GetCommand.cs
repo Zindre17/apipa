@@ -7,13 +7,13 @@ internal sealed class GetCommand : Command
     private const string name = "get";
     private const string description = "Send GET request";
 
-    private ExistingAliasArgument existingAliasArgument;
+    private ExistingApiContextArgument apiContextArgument;
     private PathArgument pathArgument = new();
 
     public GetCommand(StateHandler stateHandler, HttpClient client) : base(name, description)
     {
-        this.existingAliasArgument = new(stateHandler);
-        this.Add(existingAliasArgument);
+        this.apiContextArgument = new(stateHandler);
+        this.Add(apiContextArgument);
         this.Add(pathArgument);
 
         pathArgument.CompletionSources.Add(context =>
@@ -23,12 +23,12 @@ internal sealed class GetCommand : Command
             {
                 return [];
             }
-            var aliasArg = argTokens.First().Value;
-            if (!stateHandler.ListAliases().Any(alias => alias == aliasArg))
+            var apiContextNameArg = argTokens.First().Value;
+            if (!stateHandler.ListApiContexts().Any(apiContextName => apiContextName == apiContextNameArg))
             {
                 return ["noApi"];
             }
-            var apiContext = stateHandler.GetAliasConfig(aliasArg);
+            var apiContext = stateHandler.GetApiContext(apiContextNameArg);
             var currentPath = argTokens.Count > 1 ? argTokens[1].Value : "";
             var paths = ApiPaths.FromContext(apiContext);
             return paths.GetSubPathSuggestion(currentPath);
@@ -36,8 +36,8 @@ internal sealed class GetCommand : Command
 
         this.SetAction(parseResult =>
         {
-            var apiAlias = parseResult.GetRequiredValue(existingAliasArgument);
-            var apiContext = stateHandler.GetAliasConfig(apiAlias);
+            var apiContextName = parseResult.GetRequiredValue(apiContextArgument);
+            var apiContext = stateHandler.GetApiContext(apiContextName);
             if (apiContext.AuthConfig is AuthContext authContext)
             {
                 if (authContext.NeedsNewTicket()) authContext.RefreshTicket();
@@ -58,7 +58,7 @@ internal sealed class GetCommand : Command
             }
             catch (Exception e)
             {
-                Console.Error.WriteLine($"{name}: Unable to complete request to {path} in context of {apiAlias}\n{e.Message}");
+                Console.Error.WriteLine($"{name}: Unable to complete request to {path} in context of {apiContextName}\n{e.Message}");
                 return 1;
             }
             return 0;

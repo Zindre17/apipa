@@ -12,7 +12,7 @@ internal class AddAuthCommand : Command
     private ClientIdOption clientIdOption;
     private ClientSecretOption clientSecretOption;
 
-    private ExistingAliasArgument apiArgument;
+    private ExistingApiContextArgument apiContextArgument;
 
     public AddAuthCommand(StateHandler stateHandler) : base(name, description)
     {
@@ -20,12 +20,12 @@ internal class AddAuthCommand : Command
         this.clientIdOption = new();
         this.clientSecretOption = new();
 
-        this.apiArgument = new(stateHandler);
+        this.apiContextArgument = new(stateHandler);
 
         this.Add(authorityOption);
         this.Add(clientIdOption);
         this.Add(clientSecretOption);
-        this.Add(apiArgument);
+        this.Add(apiContextArgument);
 
         this.SetAction(parseResult =>
         {
@@ -40,8 +40,8 @@ internal class AddAuthCommand : Command
                 ClientSecret = clientSecret,
             };
 
-            var apiAlias = parseResult.GetRequiredValue(apiArgument);
-            stateHandler.SetAuthContext(apiAlias, authContext);
+            var apiContextName = parseResult.GetRequiredValue(apiContextArgument);
+            stateHandler.SetAuthContext(apiContextName, authContext);
         });
     }
 }

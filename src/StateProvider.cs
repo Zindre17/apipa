@@ -5,7 +5,7 @@ namespace Apipa;
 internal interface IStateProvider
 {
     IEnumerable<string> ListStates();
-    ApiContext LoadState(string alias);
+    ApiContext LoadState(string apiContextName);
     void SaveState(ApiContext context);
 }
 
@@ -19,9 +19,9 @@ internal class FileStateProvider : IStateProvider
                .Select(dir => new DirectoryInfo(dir).Name)
                .OfType<string>();
 
-    public ApiContext LoadState(string alias)
+    public ApiContext LoadState(string apiContextName)
     {
-        var configFileContent = File.ReadAllText(GetAliasConfigFilePath(alias));
+        var configFileContent = File.ReadAllText(GetApiContextConfigFilePath(apiContextName));
         var apiContext = JsonSerializer.Deserialize<ApiContext>(configFileContent);
         if (apiContext is null)
         {
@@ -32,7 +32,7 @@ internal class FileStateProvider : IStateProvider
 
     public void SaveState(ApiContext context)
     {
-        var configFilePath = GetAliasConfigFilePath(context.Name);
+        var configFilePath = GetApiContextConfigFilePath(context.Name);
         File.WriteAllText(configFilePath, JsonSerializer.Serialize(context));
     }
 
@@ -45,10 +45,16 @@ internal class FileStateProvider : IStateProvider
         }
     }
 
-    private static void CreateAliasFolder(string alias) => Directory.CreateDirectory(GetAliasPath(alias));
+    private static void CreateApiContextFolder(string apiContextName)
+        => Directory.CreateDirectory(GetApiContextPath(apiContextName));
 
     private static string GetHomeDirectory() => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
     private static string GetWorkingDirectory() => Path.Join(GetHomeDirectory(), workingDirectoryName);
-    private static string GetAliasPath(string alias) => Path.Join(GetWorkingDirectory(), alias);
-    private static string GetAliasConfigFilePath(string alias) => Path.Join(GetAliasPath(alias), configFileName);
+
+    private static string GetApiContextPath(string apiContextName)
+        => Path.Join(GetWorkingDirectory(), apiContextName);
+
+    private static string GetApiContextConfigFilePath(string apiContextName)
+        => Path.Join(GetApiContextPath(apiContextName), configFileName);
 }

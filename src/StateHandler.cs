@@ -3,30 +3,30 @@ namespace Apipa;
 
 internal class StateHandler(IStateProvider stateProvider)
 {
-    public IEnumerable<string> ListAliases() => stateProvider.ListStates();
+    public IEnumerable<string> ListApiContexts() => stateProvider.ListStates();
 
-    public void CreateAlias(string alias, string baseUrl)
+    public void CreateApiContext(string apiContextName, string baseUrl)
     {
         var newContext = new ApiContext
         {
-            Name = alias,
+            Name = apiContextName,
             BaseUrl = baseUrl,
         };
         stateProvider.SaveState(newContext);
     }
 
-    public void AddEndpoint(string alias, string path)
+    public void AddEndpoint(string apiContextName, string path)
     {
-        var apiContext = stateProvider.LoadState(alias);
+        var apiContext = stateProvider.LoadState(apiContextName);
         apiContext.Endpoints.Add(path);
         stateProvider.SaveState(apiContext);
     }
 
-    public ApiContext GetAliasConfig(string alias) => stateProvider.LoadState(alias);
+    public ApiContext GetApiContext(string apiContextName) => stateProvider.LoadState(apiContextName);
 
-    public void SetAuthContext(string alias, AuthContext authContext)
+    public void SetAuthContext(string apiContextName, AuthContext authContext)
     {
-        var apiContext = GetAliasConfig(alias);
+        var apiContext = GetApiContext(apiContextName);
         apiContext.AuthConfig = authContext;
         stateProvider.SaveState(apiContext);
     }
